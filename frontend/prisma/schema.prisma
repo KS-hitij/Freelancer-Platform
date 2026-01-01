@@ -1,0 +1,54 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+// Looking for ways to speed up your queries, or scale easily with your serverless or edge functions?
+// Try Prisma Accelerate: https://pris.ly/cli/accelerate-init
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum JobStatus{
+  FUNDED
+  COMPLETED
+  IN_PROGRESS
+  DISPUTED
+  PAID
+  REFUNDED
+  OBJECTED
+  DRAFT
+}
+
+model User{
+  id String @id @default(uuid())
+  walletAddress String @unique
+  firstName String
+  lastName String
+  skills String[]
+  rating Float @default(0)
+  jobsCreated Job[]
+  jobsApplied Job[] @relation("JobApplications")
+  jobsTaken Job[] @relation("JobsTaken") 
+  about String
+}
+
+model Job{
+  id String @id @default(uuid())
+  title String
+  description String
+  amount Decimal
+  fees Decimal
+  status JobStatus @default(DRAFT)
+  clientId String
+  Client User @relation(fields: [clientId],references: [id])
+  peopleApplied User[] @relation("JobApplications")
+  createdAt DateTime @default(now())
+  freelancerId String? 
+  freelancer User? @relation("JobsTaken",fields: [freelancerId],references: [id])
+  duration Int @default(10)
+}

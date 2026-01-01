@@ -1,0 +1,46 @@
+@import "tailwindcss";
+@plugin "daisyui";
+
+html, body, #__next {
+  height: 100%;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+}
+
+
+@plugin "daisyui/theme" {
+  name: "purpelish";
+  default: true;
+  prefersdark: false;
+  color-scheme: "light";
+  --color-base-100: oklch(98% 0.002 247.839);
+  --color-base-200: oklch(97% 0.001 106.424);
+  --color-base-300: oklch(96% 0.007 247.896);
+  --color-base-content: oklch(27% 0.041 260.031);
+  --color-primary: oklch(54% 0.245 262.881);
+  --color-primary-content: oklch(97% 0.013 17.38);
+  --color-secondary: oklch(42% 0.199 265.638);
+  --color-secondary-content: oklch(97% 0.021 166.113);
+  --color-accent: oklch(51% 0.262 276.966);
+  --color-accent-content: oklch(100% 0 0);
+  --color-neutral: oklch(62% 0.265 303.9);
+  --color-neutral-content: oklch(98% 0 0);
+  --color-info: oklch(54% 0.245 262.881);
+  --color-info-content: oklch(97% 0.013 236.62);
+  --color-success: oklch(37% 0.146 265.522);
+  --color-success-content: oklch(98% 0.014 180.72);
+  --color-warning: oklch(63% 0.237 25.331);
+  --color-warning-content: oklch(98% 0.026 102.212);
+  --color-error: oklch(57% 0.245 27.325);
+  --color-error-content: oklch(97% 0.014 343.198);
+  --radius-selector: 1rem;
+  --radius-field: 1rem;
+  --radius-box: 1rem;
+  --size-selector: 0.28125rem;
+  --size-field: 0.28125rem;
+  --border: 2px;
+  --depth: 1;
+  --noise: 0;
+}
+

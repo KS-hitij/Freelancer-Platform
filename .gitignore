@@ -1,0 +1,16 @@
+# Root level env files
+.env
+.env.*
+
+# OS / editor noise
+.DS_Store
+.vscode/
+.idea/
+*.log
+*.swp
+
+# If you ever add root-level node setup
+node_modules/
+
+# Optional
+coverage/
