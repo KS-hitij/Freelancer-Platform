@@ -1,51 +1,54 @@
-This is a full-stack Ethereum based freelancing platform where job payments are handled through a smart contract escrow.
-The idea is simple: clients deposit funds, freelancers complete work, and payments are released only when conditions are met.
+Ethereum Freelancing Escrow Platform
 
-The goal of this project was to understand real escrow logic, disputes, refunds, and how to safely connect a Web2 backend with on-chain contracts.
+This is a full-stack Ethereum based freelancing platform where job payments are handled through a smart contract escrow.
+
+The idea is simple: clients deposit funds, freelancers complete work, and payments are released only when specific conditions are met.
+
+The main goal of this project was to understand real escrow logic, including disputes and refunds, and to learn how to safely connect a traditional Web2 backend with on-chain smart contracts.
 
 What it does
 
 Clients create jobs and fund them on-chain
 
-Platform takes a small fixed fee
+The platform takes a small fixed fee
 
-Client assigns a freelancer
+Clients assign a freelancer to the job
 
-Freelancer marks the job as completed
+Freelancers mark the job as completed
 
-Client releases funds or freelancer withdraws after a waiting period
+Clients release funds or freelancers withdraw after a waiting period
 
 Disputes, objections, and refunds are supported
 
-All ETH stays inside the smart contract until a final outcome is reached.
+All ETH stays locked inside the smart contract until a final outcome is reached.
 
 Smart Contract (Solidity)
 
 The escrow contract handles:
 
-Job funding and fee collection
+Job funding and platform fee collection
 
 Freelancer assignment
 
 Job completion tracking
 
-Time based withdrawals
+Time-based withdrawals
 
-Disputes and objections
+Dispute and objection handling
 
-Refunds if deadlines are missed
+Refunds when deadlines are missed
 
-Basic protections like ReentrancyGuard are used and all ETH transfers are strictly controlled by contract state.
+Basic protections like ReentrancyGuard are used, and all ETH transfers are strictly controlled by contract state.
 
 Frontend + Backend
 
-Next.js frontend with wallet based login (SIWE)
+Next.js frontend with wallet-based login using SIWE
 
-Backend APIs handle validation before contract calls
+Backend APIs validate actions before contract calls
 
-PostgreSQL + Prisma store users and job metadata
+PostgreSQL and Prisma store users and job metadata
 
-Contract state and DB state are kept in sync
+Smart contract state and database state are kept in sync
 
 Backend checks are done before calling the contract to avoid wasting gas on invalid transactions.
 
@@ -59,7 +62,7 @@ Next.js
 
 React
 
-Prisma + PostgreSQL
+Prisma with PostgreSQL
 
 Wagmi and Viem
 
